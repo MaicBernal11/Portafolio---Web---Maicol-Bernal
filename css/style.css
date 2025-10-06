@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Fredoka:wght@300..700&family=Moon+Dance&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Spicy+Rice&display=swap');
+
+
+
+:root {
+
+    --primary-color: #10131A;
+    --secondary-color: #2EB2D3;
+    --white-color: #EFF0F2;
+    --gray-color: #1E1E1E;
+
+}
+
+
+
+
+
+header {
+    width: 100%;
+    position: relative;
+    height: 170vh;
+    padding: 20px;
+
+}
+
+body {
+
+    background: var(--primary-color);
+}
+
+#navbarNav li a {
+
+    color: var(--white-color);
+    font-size: var(--fs-text);
+    margin: 0 15px;
+    padding: 10px;
+    border-bottom: 1px solid transparent;
+    transition: .5s;
+
+}
+
+#navbarNav {
+
+    background: transparent;
+    border: 1px solid var(--secondary-color);
+    border-radius: 50px;
+    margin-left: 80px;
+    margin-right: 80px;
+    font-family: "Raleway", sans-serif;
+    font-weight: 600;
+
+}
