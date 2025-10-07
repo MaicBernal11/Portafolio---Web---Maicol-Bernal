@@ -12,14 +12,21 @@
 
 }
 
+h2{
+  font-family: "Raleway", sans-serif;
+  font-weight: bold;
+}
 
+p{
+  color: var(--white-color);
+}
 
 
 
 header {
   width: 100%;
   position: relative;
-  height: 170vh;
+  height: 150vh;
   padding: 20px;
 
 }
@@ -271,3 +278,58 @@ clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
 
 
 
+
+
+/* SECTION PEFIL PROFESIONAL */
+
+.perfil-profesional{
+
+  width: 100%;
+  position: relative;
+  height: 160vh;
+  padding: 0 20px;
+}
+
+
+.perfil-profesional h2{
+  color: var(--white-color);
+    font-size: 40px;
+
+}
+.perfil-profesional h2 span{
+  color: var(--secondary-color);
+}
+
+.perfil-profesional .perfil p{
+  padding-top: 32px;
+  padding-right: 40px;
+}
+
+
+.cards{
+  padding-left: 70px;
+}
+
+.perfil-profesional .objetivo{
+  border:1px solid #2EB2D3;
+  width: 39%;
+  height: 40%;
+  margin-right: 50px;
+box-shadow: inset -7px 7px 30px 5px rgba(0, 200, 255, 0.6);
+}
+
+.cards .objetivo .info{
+  padding: 30px;
+  text-align: center;
+}
+
+.cards .info span img{
+width: 60px;
+padding-top: 10px;
+}
+
+.cards .info p{
+  font-size: 14px;
+  padding-top: 15px;
+  color: var(--white-color);
+}
