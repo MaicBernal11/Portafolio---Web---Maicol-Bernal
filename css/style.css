@@ -12,12 +12,12 @@
 
 }
 
-h2{
+h2 {
   font-family: "Raleway", sans-serif;
   font-weight: bold;
 }
 
-p{
+p {
   color: var(--white-color);
 }
 
@@ -167,7 +167,7 @@ body {
 #hero .icons a p {
   display: flex;
   margin-top: 15px;
-  
+
 
 }
 
@@ -247,33 +247,34 @@ body {
   width: 50px;
   height: 50px;
   background: #2EB2D3;
-clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 30px;
   box-shadow: 0 0 10px rgba(0, 200, 255, 0.6);
   z-index: 2;
-    transition: transform 0.3s ease, filter 0.3s ease;
+  transition: transform 0.3s ease, filter 0.3s ease;
 
 
 }
 
-.icon a{
+.icon a {
   color: #000;
 }
-.icon:hover{
+
+.icon:hover {
   transform: scale(1.1);
 }
 
 .icon.top {
-    top: -44px;
-    right: 4%;
+  top: -44px;
+  right: 4%;
 }
 
 .icon.bottom {
-    bottom: -35px;
-    left: 1%;
+  bottom: -35px;
+  left: 1%;
 }
 
 
@@ -282,54 +283,181 @@ clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
 
 /* SECTION PEFIL PROFESIONAL */
 
-.perfil-profesional{
+#perfil-profesional {
 
   width: 100%;
   position: relative;
-  height: 160vh;
+  height: 100vh;
   padding: 0 20px;
 }
 
 
-.perfil-profesional h2{
+#perfil-profesional h2 {
   color: var(--white-color);
-    font-size: 40px;
+  font-size: 40px;
 
 }
-.perfil-profesional h2 span{
+
+#perfil-profesional h2 span {
   color: var(--secondary-color);
 }
 
-.perfil-profesional .perfil p{
+#perfil-profesional .perfil p {
   padding-top: 32px;
   padding-right: 40px;
 }
 
 
-.cards{
+.cards {
   padding-left: 70px;
 }
 
-.perfil-profesional .objetivo{
-  border:1px solid #2EB2D3;
+#perfil-profesional .objetivo {
+  border: 1px solid #2EB2D3;
   width: 39%;
   height: 40%;
   margin-right: 50px;
-box-shadow: inset -7px 7px 30px 5px rgba(0, 200, 255, 0.6);
+  box-shadow: inset -7px 7px 30px 5px rgba(0, 200, 255, 0.6);
 }
 
-.cards .objetivo .info{
+.cards .objetivo .info {
   padding: 30px;
   text-align: center;
 }
 
-.cards .info span img{
-width: 60px;
-padding-top: 10px;
+.cards .info span img {
+  width: 60px;
+  padding-top: 10px;
 }
 
-.cards .info p{
+.cards .info p {
   font-size: 14px;
   padding-top: 15px;
   color: var(--white-color);
 }
+
+
+/* SECTION HABILIDADES */
+
+#skills h2 {
+  color: var(--white-color);
+  letter-spacing: 4px;
+}
+
+#skills h2 span {
+  color: var(--secondary-color);
+}
+
+.skills-section {
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid #2EB2D3;
+  border-bottom: 1px solid #2EB2D3;
+}
+
+.skills-container {
+  width: 100%;
+  justify-content: center;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* Hover sutil */
+.skill:hover {
+  transform: translateY(-4px);
+  opacity: 0.95;
+}
+
+.outer-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: conic-gradient(#2EB2D3 0%, #eee 0%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 0 20px rgba(42, 201, 255, 0.2);
+}
+
+/* Efecto más suave */
+.skill:hover .outer-circle {
+  box-shadow: 0 0 25px rgba(42, 201, 255, 0.35);
+  transform: scale(1.04);
+}
+
+.inner-circle {
+  width: 130px;
+  height: 130px;
+  background-color: #0f1116;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+/* Texto más sutil */
+.percentage {
+  font-size: 35px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: lighter;
+  color: var(--white-color);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.skill:hover .percentage {
+  color: var(--secondary-color);
+  transform: scale(1.05);
+}
+
+.skill p {
+  margin-top: 15px;
+  font-weight: 600;
+  color: #fff;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+.skill:hover p {
+  color: var(--secondary-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .outer-circle {
+    width: 140px;
+    height: 140px;
+  }
+
+  .inner-circle {
+    width: 100px;
+    height: 100px;
+  }
+
+  .percentage {
+    font-size: 1.4rem;
+  }
+
+  .skill p {
+    font-size: 1rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+ 
