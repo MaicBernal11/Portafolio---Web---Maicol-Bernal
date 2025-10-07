@@ -456,14 +456,14 @@ body {
 }
 
 
-h2 {
+#proyectos h2 {
   text-align: center;
   margin-bottom: 80px;
   font-weight: 700;
   color: var(--white-color);
 }
 
-h2 span {
+#proyectos h2 span {
   color: #2EB2D3;
 }
 
@@ -531,14 +531,32 @@ h2 span {
   line-height: 1.4;
 }
 
+/* Variables de Color (Asegúrate de que estén definidas) */
+:root {
+  --bg-dark: #1e1e1e;
+  /* Fondo oscuro */
+  --accent-cyan: #2EB2D3;
+  /* Cian brillante */
+}
 
-/* FLECHAS DEL CARRUSEL (sin fondo sólido) */
+/* ----------------------------------------------------------------- */
+/* ESTILOS DE NAVEGACIÓN SLICK (Diseño de Círculo con Borde Cian) */
+/* ----------------------------------------------------------------- */
+
+/* Contenedor de las flechas (Botones de Slick) */
 .slick-prev,
 .slick-next {
+  /* Propiedades de tamaño, forma y posición, manteniendo tus valores de 60px y -80px */
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: transparent; /* elimina el círculo azul */
+
+  /* Configuración del nuevo diseño de borde */
+  background: transparent;
+  border: 2px solid var(--accent-cyan);
+  /* Borde cian más grueso para visibilidad */
+
+  /* Propiedades de Slick para centrado y posición */
   display: flex !important;
   justify-content: center;
   align-items: center;
@@ -547,28 +565,10 @@ h2 span {
   transform: translateY(-50%);
   z-index: 10;
   transition: all 0.3s ease;
-}
-
-/* ÍCONOS */
-.slick-prev:before,
-.slick-next:before {
-  color: #2EB2D3; /* color azul del ícono */
-  font-size: 40px;
-  opacity: 1;
-  transition: all 0.3s ease;
-  text-shadow: 0 0 15px rgba(46, 178, 211, 0.6); /* efecto glow */
 
 }
 
-/* Efecto hover */
-.slick-prev:hover:before,
-.slick-next:hover:before {
-  color: #33bfe3;
-  text-shadow: 0 0 15px rgba(46, 178, 211, 0.6); /* efecto glow */
-  transform: scale(1.2);
-}
-
-/* Posición */
+/* Posición: Usando tus valores anteriores */
 .slick-prev {
   left: -80px;
 }
@@ -576,6 +576,55 @@ h2 span {
 .slick-next {
   right: -80px;
 }
+
+/* ÍCONOS (Usando ::after para tener más control) */
+/* Reset del ícono por defecto de Slick */
+.slick-prev:before,
+.slick-next:before {
+  content: '';
+  display: none;
+}
+
+/* Creación de los nuevos íconos con pseudo-elemento */
+.slick-prev::after,
+.slick-next::after {
+  display: block;
+  font-family: 'Arial', sans-serif;
+  /* Usamos una fuente genérica si no es FontAwesome */
+  font-size: 24px;
+  /* Un tamaño más grande */
+  font-weight: 500;
+  color: var(--accent-cyan);
+  transition: color 0.3s ease;
+}
+
+/* Flecha Izquierda */
+.slick-prev::after {
+  content: '<';
+  /* Ajuste de posición para centrar el carácter */
+  transform: translateX(-1px);
+}
+
+/* Flecha Derecha */
+.slick-next::after {
+  content: '>';
+  /* Ajuste de posición para centrar el carácter */
+  transform: translateX(1px);
+}
+
+
+/* ----------------------------------------------------------------- */
+/* Efecto Hover: Fondo se vuelve cian y flecha se vuelve oscura */
+/* ----------------------------------------------------------------- */
+
+.slick-prev:hover,
+.slick-next:hover {
+  border-color: var(--accent-cyan);
+  /* Mantiene el color del borde */
+  box-shadow: 0 0 25px -8px #2EB2D3;
+  transform: translateY(-50%) scale(1.1); /* Acercamiento del 10% */
+}
+
 
 
 /* Botón */
@@ -613,6 +662,210 @@ h2 span {
   background-color: rgb(6, 148, 187);
   transform: scale(1.05);
 }
+
+
+
+
+/* ======= SECTION ESTUDIOS ======= */
+#estudios {
+  padding: 80px 0;
+}
+
+/* Título principal */
+#estudios h2 {
+  text-align: center;
+  font-weight: bold;
+  color: var(--white-color);
+  font-size: 35px;
+}
+
+#estudios h2 span {
+  color: #2EB2D3;
+  /* color distintivo */
+}
+
+/* Subtítulos internos */
+#estudios h3 {
+  font-size: 30px;
+  /* corregido, antes estaba "bold" que no es válido */
+  margin-bottom: 50px;
+  margin-top: 70px;
+  color: var(--white-color);
+  font-weight: 700;
+  text-align: center;
+}
+
+#estudios .acordion strong {
+  font-family: "Fredoka", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  padding-bottom: 50px;
+}
+
+/* ======= ACORDEÓN CORREGIDO ======= */
+.accordion-item {
+  background-color: #1E1E1E;
+  border: 1px solid #2EB2D3 !important;
+  /* <--- Asegura que tu borde tenga prioridad sobre Bootstrap */
+  margin-bottom: 15px !important;
+  /* <--- Asegura tu separación y anula cualquier margen negativo */
+
+  /* CLAVE: Anula los bordes individuales que Bootstrap pudiera aplicar */
+  border-top-width: 1px !important;
+  border-left-width: 1px !important;
+  border-right-width: 1px !important;
+
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.accordion-item:not(:first-child) {
+  margin-top: 15px !important;
+  /* Asegura una separación explícita */
+}
+
+.accordion-header {
+  border-bottom: none !important;
+}
+
+/* Botón del encabezado del acordeón (se mantiene igual, no necesita corrección) */
+.accordion-button {
+  background-color: #1E1E1E;
+  color: #2EB2D3;
+  font-weight: bold;
+  border: none !important;
+  /* <--- Importante para anular los bordes del botón */
+  box-shadow: none !important;
+  /* <--- Importante para anular la sombra del botón */
+  transition: all 0.3s ease;
+  font-family: "Raleway", sans-serif;
+  font-size: 20px;
+}
+
+
+/* Mantener el icono de colapso a la derecha */
+.accordion-button::after {
+  margin-left: auto;
+  filter: invert(50%) sepia(100%) saturate(500%) hue-rotate(180deg);
+}
+
+.accordion-button:hover::after {
+  filter: invert(0%);
+  /* blanco */
+
+}
+
+/* Flecha cuando el acordeón está abierto */
+.accordion-button:not(.collapsed)::after {
+  filter: invert(0%);
+  /* blanco cuando abierto */
+}
+
+/* Efecto hover */
+.accordion-button:hover {
+  background-color: #2EB2D3;
+  color: #1E1E1E;
+
+}
+
+/* Cuando el acordeón está abierto */
+.accordion-button:not(.collapsed) {
+  background-color: #2EB2D3;
+  color: #1E1E1E;
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Cuerpo del acordeón */
+.accordion-body {
+  background-color: #1E1E1E;
+  color: #fff;
+  /* mejor contraste sobre fondo oscuro */
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: "Fredoka", sans-serif;
+  padding: 30px;
+}
+
+/* Animación suave para el cuerpo del acordeón */
+.accordion-collapse {
+  transition: height 0.35s ease;
+  /* duración y suavidad de la animación */
+}
+
+.accordion-body {
+  transition: all 0.35s ease;
+  /* suaviza cambios de color, padding, etc. */
+}
+
+
+
+/* Estilos iniciales de la tarjeta */
+#estudios .info {
+  border: 1px solid #2EB2D3;
+  background: #1E1E1E;
+  border-radius: 20px;
+  padding: 40px;
+  width: 80%;
+  margin: 0 auto 40px auto;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  /* transición suave */
+}
+
+/* Hover: ligero zoom y sombra */
+#estudios .info:hover {
+  transform: translateY(-5px) scale(1.02);
+  /* sube y aumenta tamaño ligeramente */
+  box-shadow: 0 10px 20px rgba(46, 178, 211, 0.3);
+  /* sombra sutil azul */
+}
+
+/* Títulos de la tarjeta */
+#estudios .info h4 {
+  color: var(--secondary-color);
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: bold;
+  transition: color 0.3s ease;
+  /* opcional: cambio de color al hover */
+}
+
+#estudios .info h5 {
+  color: var(--white-color);
+  font-family: "Fredoka", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  padding-bottom: 20px;
+  transition: color 0.3s ease;
+}
+
+/* Cambiar color de título al hacer hover (opcional) */
+#estudios .info:hover h4,
+#estudios .info:hover h5 {
+  color: #2EB2D3;
+  /* ejemplo: azul */
+}
+
+
+
+
+
+
+
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 768px) {
+  #estudios .row {
+    flex-direction: column;
+  }
+
+  #estudios h3 {
+    text-align: center;
+  }
+}
+
+
+
+
 
 
 
