@@ -669,6 +669,7 @@ body {
 /* ======= SECTION ESTUDIOS ======= */
 #estudios {
   padding: 80px 0;
+  width: 100%;
 }
 
 /* Título principal */
@@ -847,9 +848,67 @@ body {
 
 
 
+/* SECTION EXPERIENCIA */
 
+#experiencia{
+  width: 100%;
+  position: relative;
+  padding: 80px 0;
+}
 
+#experiencia h2{
+  font-size: 35px;
+  color: var(--white-color);
+  text-align: center;
+  margin-bottom: 100px;
+}
 
+#experiencia h2 span{
+  color: var(--secondary-color);
+}
+
+#experiencia .experience {
+  margin-bottom: 30px;
+  transition: transform 0.3s ease-out;
+  display: flex;             /* flex para centrar contenido */
+  justify-content: center;   /* centrado horizontal */
+}
+#experiencia .experience:hover {
+    /* Animación de elevación sutil: sube 5px y se agranda 2% */
+    transform: translateY(-5px) scale(1.02); 
+}
+    
+
+#experiencia .experience .info {
+  background: var(--gray-color);
+  border: 1px solid var(--secondary-color);
+  text-align: center;
+  padding: 20px;          /* un poco menos para que sea más pequeña */
+  width: 270px;            /* tamaño fijo más pequeño */
+  height: 300px;           /* altura fija igual para todas */
+  border-radius: 20px;
+  display: flex;           /* flex para alinear contenido dentro */
+  flex-direction: column;
+  justify-content: center; /* centra verticalmente */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* animaciones suaves */
+}
+
+#experiencia .experience .info span{
+  color: #eee;
+  font-size: 80px;
+  padding: 0;
+  border-radius: 20px;
+
+}
+
+#experiencia .experience .info p{
+  color: var(--white-color);
+  font-size: 15px;
+  font-weight: 400;
+    font-family: "Fredoka", sans-serif;
+  padding-top: 20px;
+
+}
 
 
 /* ======= RESPONSIVE ======= */
