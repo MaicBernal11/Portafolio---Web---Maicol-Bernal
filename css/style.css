@@ -1,5 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Fredoka:wght@300..700&family=Moon+Dance&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Spicy+Rice&display=swap');
 
+html {
+  scroll-behavior: smooth;
+}
 
 
 :root {
@@ -22,17 +25,15 @@ p {
 }
 
 
-
 header {
   width: 100%;
   position: relative;
-  height: 150vh;
-  padding: 20px;
+  height: 160vh;
+  padding: 20px 0;
 
 }
 
 body {
-
   background: var(--primary-color);
 }
 
@@ -61,27 +62,36 @@ body {
 #navbarNav li a {
 
   color: var(--white-color);
-  font-size: var(--fs-text);
+  font-size: 16px;
   margin: 0 15px;
   padding: 10px;
   border-bottom: 1px solid transparent;
   transition: .5s;
   transition: color 0.3s ease;
-    position: relative;
+  position: relative;
+
 
 
 }
 
-#navbarNav {
 
-  background: transparent;
+#navbarNav {
+  
+  background: var(--primary-color);
   border: 1px solid var(--secondary-color);
   border-radius: 50px;
-  margin-left: 80px;
+  margin-left: 150px;
   margin-right: 80px;
   font-family: "Raleway", sans-serif;
   font-weight: 600;
+  position: fixed;
+  z-index: 4;
 
+}
+
+#hero {
+  width: 100%;
+  padding: 20px;
 }
 
 #hero h2 {
@@ -107,9 +117,12 @@ body {
 }
 
 #hero p {
+  font-family: "Fredoka", sans-serif;
 
+  font-size: 20px;
   padding-right: 30%;
   padding-bottom: 30px;
+  padding-top: 30px;
 
 }
 
@@ -122,8 +135,7 @@ body {
 #hero button img {
 
   width: 40px;
-  margin-right: 20px;
-
+  margin-right: 30px;
   margin-left: 10px;
 
 }
@@ -133,11 +145,11 @@ body {
   background: var(--secondary-color);
   padding: 10px;
   border-radius: 30px;
-  padding-right: 50px;
+  padding-right: 40px;
   color: #000;
   font-weight: 600;
   border: none;
-    font-family: "Fredoka", sans-serif;
+  font-family: "Fredoka", sans-serif;
 
   /* Coloca el ícono y el texto en línea */
   align-items: center;
@@ -151,7 +163,7 @@ body {
   border: 1px solid var(--secondary-color);
   transition: .5s;
   transform: scale(1.1);
-    box-shadow: 0px 0px 15px 2px var(--secondary-color);
+  box-shadow: 0px 0px 15px 2px var(--secondary-color);
 
 }
 
@@ -176,7 +188,7 @@ body {
 
 
 
-#hero .icons a i{
+#hero .icons a i {
   width: 45px;
   height: 50px;
   background: #2EB2D3;
@@ -190,17 +202,17 @@ body {
 
 }
 
-#hero .icons i{
+#hero .icons i {
   color: #000;
   font-size: 25px;
 }
 
-#hero .icons .linkedin{
-  margin-left: -7px;
+#hero .icons .linkedin {
+  margin-left: -15px;
 }
 
-#hero .icons .parrafo{
-margin-left: 4px;
+#hero .icons .parrafo {
+  margin-left: -2px;
 }
 
 #hero .icons i:hover {
@@ -210,19 +222,17 @@ margin-left: 4px;
 
 #hero .icons a p {
   display: flex;
-  margin-top: 15px;
-
+  margin-top: -20px;
 
 }
 
 
-
-
+/* 🔹 Sección general del avatar */
 .avatar-section {
   position: relative;
   top: 200px;
-  width: 300px;
-  height: 300px;
+  width: 380px;
+  height: 380px;
   margin: 0 auto;
   display: flex;
   justify-content: center;
@@ -232,57 +242,64 @@ margin-left: 4px;
 /* 🔹 Aro con arco azul */
 .avatar-ring {
   position: absolute;
-  width: 420px;
-  height: 420px;
+  width: 500px;
+  height: 500px;
   border-radius: 50%;
   background: conic-gradient(#2EB2D3 0deg 40deg, #fff 40deg 360deg);
   display: flex;
   justify-content: center;
   align-items: center;
-
-  /* transición suave */
-  transform: rotate(0deg);
-  transition: transform 3s ease-in-out;
+  animation: girar 3s linear infinite;
+  animation-play-state: paused;
 }
 
 /* Parte blanca interna (para que sea solo borde) */
 .avatar-ring::after {
   content: "";
   position: absolute;
-  width: 410px;
-  /* controla grosor del aro */
-  height: 410px;
+  width: 490px;
+  height: 490px;
   background: var(--primary-color);
-  /* color del fondo del header */
   border-radius: 50%;
-
 }
 
-/* 🔹 Rotación en hover */
+/* ✨ Animación se activa al hacer hover */
 .avatar-section:hover .avatar-ring {
-  transform: rotate(360deg);
+  animation-play-state: running;
 }
 
-/* Avatar */
+/* 🔁 Definición de la animación */
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 🔹 Avatar (interior del aro) */
 .avatar-container {
   position: relative;
-  width: 320px;
-  height: 350px;
+  width: 380px;
+  height: 420px;
   background: #2EB2D3;
-  -webkit-mask: url("../img/Polygon\ 2.png") no-repeat center / contain;
-  mask: url("../img/Polygon\ 2.png") no-repeat center / contain;
-  border-radius: 20px;
-  /* usa 50% si prefieres circular */
+  -webkit-mask: url("../img/Polygon 2.png") no-repeat center / contain;
+  mask: url("../img/Polygon 2.png") no-repeat center / contain;
   overflow: hidden;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .avatar-container img {
-  width: 100%;
-  height: 100%;
+  width: 115%;
+  height: 110%;
   object-fit: cover;
-  padding-bottom: 50px;
-
+  object-position: center 20%;
+  transform: translateY(-2%);
 }
 
 /* Íconos flotantes */
@@ -299,9 +316,6 @@ margin-left: 4px;
   border-radius: 8px;
   box-shadow: 0 0 10px rgba(0, 200, 255, 0.6);
   z-index: 2;
-  transition: transform 0.3s ease, filter 0.3s ease;
-
-
 }
 
 .icon i {
@@ -314,34 +328,27 @@ margin-left: 4px;
 }
 
 .icon.top {
-  top: -44px;
-  right: 4%;
+  top: -32px;
+  right: 20px;
 }
 
 .icon.bottom {
-  bottom: -35px;
-  left: 1%;
+  bottom: 10px;
+  left: -30px;
 }
-
-
-
 
 
 /* SECTION PEFIL PROFESIONAL */
 
 #perfil-profesional {
-
   width: 100%;
   position: relative;
-  height: 100vh;
-  padding: 0 20px;
+  padding: 50px 20px 110px;
 }
-
 
 #perfil-profesional h2 {
   color: var(--white-color);
   font-size: 40px;
-
 }
 
 #perfil-profesional h2 span {
@@ -351,8 +358,10 @@ margin-left: 4px;
 #perfil-profesional .perfil p {
   padding-top: 32px;
   padding-right: 40px;
-}
+  font-size: 20px;
+  font-family: "Fredoka", sans-serif;
 
+}
 
 .cards {
   padding-left: 70px;
@@ -361,14 +370,21 @@ margin-left: 4px;
 #perfil-profesional .objetivo {
   border: 1px solid #2EB2D3;
   width: 39%;
-  height: 40%;
+  height: 230px;
+  /* Altura fija para todas las tarjetas */
   margin-right: 50px;
   box-shadow: inset -7px 7px 30px 5px rgba(0, 200, 255, 0.6);
+  display: flex;
+  /* Para centrar el contenido */
+  align-items: center;
+  /* Centra verticalmente */
 }
 
 .cards .objetivo .info {
   padding: 30px;
   text-align: center;
+  width: 100%;
+  /* Para que ocupe todo el ancho */
 }
 
 .cards .info span img {
@@ -377,17 +393,23 @@ margin-left: 4px;
 }
 
 .cards .info p {
-  font-size: 14px;
+  font-size: 15px;
   padding-top: 15px;
   color: var(--white-color);
+  font-family: "Fredoka", sans-serif;
+
 }
 
-
 /* SECTION HABILIDADES */
+
+
+
 
 #skills h2 {
   color: var(--white-color);
   letter-spacing: 4px;
+  text-align: center;
+  margin-bottom: 3rem;
 }
 
 #skills h2 span {
@@ -399,21 +421,36 @@ margin-left: 4px;
   overflow: hidden;
   border-top: 1px solid #2EB2D3;
   border-bottom: 1px solid #2EB2D3;
+  padding: 4rem 0;
 }
 
-.skills-container {
-  width: 100%;
-  justify-content: center;
+.carousel-container {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.skills-carousel {
+  overflow: hidden;
+  position: relative;
+}
+
+.skills-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  gap: 2rem;
 }
 
 .skill {
+  flex: 0 0 calc(25% - 1.5rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   transition: transform 0.4s ease, opacity 0.4s ease;
+  margin-top: 40px;
 }
 
-/* Hover sutil */
 .skill:hover {
   transform: translateY(-4px);
   opacity: 0.95;
@@ -431,7 +468,6 @@ margin-left: 4px;
   box-shadow: 0 0 20px rgba(42, 201, 255, 0.2);
 }
 
-/* Efecto más suave */
 .skill:hover .outer-circle {
   box-shadow: 0 0 25px rgba(42, 201, 255, 0.35);
   transform: scale(1.04);
@@ -448,7 +484,6 @@ margin-left: 4px;
   transition: transform 0.3s ease;
 }
 
-/* Texto más sutil */
 .percentage {
   font-size: 35px;
   font-family: "Fredoka", sans-serif;
@@ -468,14 +503,109 @@ margin-left: 4px;
   color: #fff;
   font-size: 1.1rem;
   transition: color 0.3s ease;
+  text-align: center;
 }
 
 .skill:hover p {
   color: var(--secondary-color);
 }
 
-/* Responsive */
+/* Botones de navegación */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(46, 178, 211, 0.2);
+  border: 2px solid var(--secondary-color);
+  color: var(--secondary-color);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.carousel-btn:hover {
+  background: var(--secondary-color);
+  color: #0f1116;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-btn.prev {
+  left: 0;
+}
+
+.carousel-btn.next {
+  right: 0;
+}
+
+.carousel-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.carousel-btn:disabled:hover {
+  background: rgba(46, 178, 211, 0.2);
+  color: var(--secondary-color);
+  transform: translateY(-50%) scale(1);
+}
+
+/* Indicadores */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(46, 178, 211, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: var(--secondary-color);
+  transform: scale(1.2);
+}
+
+.dot:hover {
+  background: var(--secondary-color);
+}
+
+/* Responsive - Tablet (3 items) */
+@media (max-width: 1024px) {
+  .skill {
+    flex: 0 0 calc(32.999% - 1.34rem);
+  }
+
+  .carousel-container {
+    padding: 0 50px;
+  }
+}
+
+/* Responsive - Mobile (2 items) */
 @media (max-width: 768px) {
+  .skill {
+    flex: 0 0 calc(52% - 1rem);
+  }
+
+  .skills-carousel {
+    padding: 0 10px;
+  }
+
+  .skills-track {
+    gap: 1.5rem;
+    padding: 0 5px;
+  }
+
   .outer-circle {
     width: 140px;
     height: 140px;
@@ -493,31 +623,163 @@ margin-left: 4px;
   .skill p {
     font-size: 1rem;
   }
+
+  .carousel-container {
+    padding: 0 45px;
+  }
+
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-container {
+    padding: 0 40px;
+  }
+
+  .skills-carousel {
+    padding: 0 5px;
+  }
+
+  .skills-track {
+    gap: 1rem;
+  }
+
+  .outer-circle {
+    width: 130px;
+    height: 130px;
+  }
+
+  .inner-circle {
+    width: 90px;
+    height: 90px;
+  }
+
+  .percentage {
+    font-size: 1.3rem;
+  }
+
+  .skill p {
+    font-size: 0.9rem;
+  }
+
+  .carousel-btn {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+:root {
+  --bg-dark: #1a1d29;
+  --accent-cyan: #2EB2D3;
+  --white-color: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-dark);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 #proyectos {
   width: 100%;
-  height: 120vh;
-  padding-top: 80px;
+  padding: 80px 20px;
 }
-
 
 #proyectos h2 {
   text-align: center;
-  margin-bottom: 80px;
+  margin-bottom: 50px;
   font-weight: 700;
   color: var(--white-color);
+  font-size: 2.5rem;
 }
 
 #proyectos h2 span {
   color: #2EB2D3;
 }
 
+/* ===== FILTROS DE CATEGORÍAS ===== */
+.filter-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 60px;
+    font-family: "Raleway", sans-serif;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 12px;
+  background: var(--gray-color);
+  border-radius: 50px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  backdrop-filter: blur(10px);
+  border: 1px solid #2EB2D3;
+}
+
+.filter-btn {
+  padding: 12px 30px;
+  background: transparent;
+  color: #2EB2D3;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.filter-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent-cyan), #1e88a8);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 30px;
+}
+
+.filter-btn span {
+  position: relative;
+  z-index: 1;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.filter-btn:hover {
+  color: var(--white-color);
+  transform: translateY(-2px);
+}
+
+.filter-btn:hover::before {
+  opacity: 0.1;
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--accent-cyan), #2EB2D3);
+  color: var(--white-color);
+  box-shadow: 0 4px 15px rgba(46, 178, 211, 0.3);
+}
+
+.filter-btn.active::before {
+  opacity: 1;
+}
+
+/* ===== CARRUSEL ===== */
 .center {
   width: 85%;
   margin: 0 auto;
+  max-width: 1400px;
 }
-
 
 .slide-item {
   position: relative;
@@ -525,9 +787,9 @@ margin-left: 4px;
   border-radius: 20px;
   cursor: pointer;
   margin: 0 15px;
-  height: 300px;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-  z-index: 1;
+  height: 350px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border 0.4s ease;
+  border: 2px solid transparent;
 
 }
 
@@ -538,9 +800,17 @@ margin-left: 4px;
   transition: transform 0.4s ease, filter 0.4s ease;
 }
 
+.slide-item:hover {
+  border: 2px solid #2EB2D3;
+  transform: scale(1.05);
+        box-shadow: 0px 0px 20px 0px rgba(46, 178, 211, 0.3);
+
+}
+
 .slide-item:hover img {
   transform: scale(1.1);
   filter: brightness(0.4);
+
 }
 
 .overlay {
@@ -551,7 +821,7 @@ margin-left: 4px;
   align-items: center;
   flex-direction: column;
   text-align: center;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.7);
   color: white;
   opacity: 0;
   transform: translateY(20px);
@@ -565,44 +835,55 @@ margin-left: 4px;
 }
 
 .overlay h3 {
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 10px;
+  color: var(--accent-cyan);
 }
 
 .overlay p {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: #ddd;
-  margin-bottom: 15px;
-  line-height: 1.4;
+  margin-bottom: 20px;
+  line-height: 1.6;
 }
 
-/* Variables de Color (Asegúrate de que estén definidas) */
-:root {
-  --bg-dark: #1e1e1e;
-  /* Fondo oscuro */
-  --accent-cyan: #2EB2D3;
-  /* Cian brillante */
+.project-category {
+  display: inline-block;
+  padding: 5px 15px;
+  background: var(--accent-cyan);
+  color: var(--bg-dark);
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 10px;
 }
 
-/* ----------------------------------------------------------------- */
-/* ESTILOS DE NAVEGACIÓN SLICK (Diseño de Círculo con Borde Cian) */
-/* ----------------------------------------------------------------- */
+.btn-ver {
+  background-color: #2EB2D3;
+  color: #000;
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
 
-/* Contenedor de las flechas (Botones de Slick) */
+.btn-ver:hover {
+  background-color: rgb(6, 148, 187);
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(46, 178, 211, 0.4);
+}
+
+/* ===== NAVEGACIÓN SLICK ===== */
 .slick-prev,
 .slick-next {
-  /* Propiedades de tamaño, forma y posición, manteniendo tus valores de 60px y -80px */
   width: 60px;
   height: 60px;
   border-radius: 50%;
-
-  /* Configuración del nuevo diseño de borde */
   background: transparent;
   border: 2px solid var(--accent-cyan);
-  /* Borde cian más grueso para visibilidad */
-
-  /* Propiedades de Slick para centrado y posición */
   display: flex !important;
   justify-content: center;
   align-items: center;
@@ -611,10 +892,8 @@ margin-left: 4px;
   transform: translateY(-50%);
   z-index: 10;
   transition: all 0.3s ease;
-
 }
 
-/* Posición: Usando tus valores anteriores */
 .slick-prev {
   left: -80px;
 }
@@ -623,93 +902,171 @@ margin-left: 4px;
   right: -80px;
 }
 
-/* ÍCONOS (Usando ::after para tener más control) */
-/* Reset del ícono por defecto de Slick */
 .slick-prev:before,
 .slick-next:before {
   content: '';
   display: none;
 }
 
-/* Creación de los nuevos íconos con pseudo-elemento */
 .slick-prev::after,
 .slick-next::after {
   display: block;
-  font-family: 'Arial', sans-serif;
-  /* Usamos una fuente genérica si no es FontAwesome */
   font-size: 24px;
-  /* Un tamaño más grande */
   font-weight: 500;
   color: var(--accent-cyan);
   transition: color 0.3s ease;
 }
 
-/* Flecha Izquierda */
 .slick-prev::after {
   content: '<';
-  /* Ajuste de posición para centrar el carácter */
   transform: translateX(-1px);
+  margin-top: -5px;
 }
 
-/* Flecha Derecha */
 .slick-next::after {
   content: '>';
-  /* Ajuste de posición para centrar el carácter */
   transform: translateX(1px);
+  margin-top: -5px;
+
 }
-
-
-/* ----------------------------------------------------------------- */
-/* Efecto Hover: Fondo se vuelve cian y flecha se vuelve oscura */
-/* ----------------------------------------------------------------- */
 
 .slick-prev:hover,
 .slick-next:hover {
   border-color: var(--accent-cyan);
-  /* Mantiene el color del borde */
   box-shadow: 0 0 25px -8px #2EB2D3;
   transform: translateY(-50%) scale(1.1);
-  /* Acercamiento del 10% */
 }
 
+/* Ocultar elementos filtrados */
+.slide-item.hidden {
+  display: none !important;
+}
 
+/* ===== STACK DE TECNOLOGÍAS ===== */
+.tech-stack {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
 
-/* Botón */
-.btn-ver {
-  background-color: #2EB2D3;
-  color: #000;
-  padding: 8px 18px;
-  border-radius: 25px;
+.tech-icon {
+  width: 35px;
+  height: 35px;
+  background: rgba(46, 178, 211, 0.15);
+  border: 1px solid rgba(46, 178, 211, 0.4);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.tech-icon:hover {
+  background: rgba(46, 178, 211, 0.25);
+  border-color: #2EB2D3;
+  transform: translateY(-3px) scale(1.1);
+}
+
+.tech-icon i {
+  color: #2EB2D3;
+}
+
+/* Colores específicos */
+.tech-icon.html i { color: #E34F26; }
+.tech-icon.css i { color: #1572B6; }
+.tech-icon.js i { color: #F7DF1E; }
+.tech-icon.react i { color: #61DAFB; }
+.tech-icon.node i { color: #339933; }
+.tech-icon.figma i { color: #F24E1E; }
+.tech-icon.wordpress i { color: #21759B; }
+.tech-icon.sass i { color: #CC6699; }
+.tech-icon.bootstrap i { color: #7952B3; }
+
+/* Tooltip */
+.tech-icon::before {
+  content: attr(data-tech);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2EB2D3;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
   font-weight: 600;
-  text-decoration: none;
-  transition: background 0.3s ease, transform 0.3s ease;
+  z-index: 10;
 }
 
-.btn-ver:hover {
-  background-color: rgb(6, 148, 187)3;
-  transform: scale(1.05);
-}
-
-/* Efecto hover: borde sutil + ligera elevación */
-.slide-item:hover {
-  border: 2px solid #2EB2D3;
-  transform: scale(1.08);
-  /* hace que se acerque suavemente */
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+.tech-icon:hover::before {
+  opacity: 1;
 }
 
 
-/* Transición suave (ya la tienes en .slide-item, pero puedes reforzarla así) */
-.slide-item {
-  transition: transform 0.4s ease, box-shadow 0.4s ease, border 0.4s ease;
+/* Responsive */
+@media (max-width: 768px) {
+  .filter-container {
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .filter-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  #proyectos h2 {
+    font-size: 2rem;
+  }
+
+  .slide-item {
+    height: 280px;
+  }
+
+  .slick-prev {
+    left: -50px;
+  }
+
+  .slick-next {
+    right: -50px;
+  }
+
+  .slick-prev,
+  .slick-next {
+    width: 50px;
+    height: 50px;
+  }
 }
 
-/* Corrección del botón (color roto antes) */
-.btn-ver:hover {
-  background-color: rgb(6, 148, 187);
-  transform: scale(1.05);
-}
+@media (max-width: 480px) {
+  .filter-container {
+    flex-direction: column;
+    border-radius: 20px;
+    gap: 8px;
+  }
 
+  .filter-btn {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .slick-prev {
+    left: 10px;
+  }
+
+  .slick-next {
+    right: 10px;
+  }
+}
 
 
 
@@ -998,7 +1355,6 @@ margin-left: 4px;
   border-radius: 15% 0 15% 0;
   box-shadow: inset -5px 5px 27px 5px rgba(0, 200, 255, 0.6);
   transition: all 0.4s ease;
-  cursor: pointer;
 
 }
 
@@ -1917,7 +2273,7 @@ margin-left: 4px;
   color: var(--white-color);
   text-decoration: none;
   font-family: "Raleway", sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.5px;
   transition: color 0.3s ease;
